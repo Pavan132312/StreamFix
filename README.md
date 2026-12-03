@@ -74,7 +74,7 @@ Developed as a personal project to practise Python, Flask, frontend development,
 ![StreamFix Homepage](homepage.png.png)
 
 ### Movie Search
-![Movie Search](search.png.png)
+![Movie Search](search.png)
 
 ### Movie Recommendations
 ![Movie Recommendations](recommendations.png.png)

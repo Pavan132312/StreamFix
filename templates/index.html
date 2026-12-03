@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101522">
+    <meta name="description" content="StreamFix helps you discover movies, explore Indian cinema, and find your next favourite film.">
+
+    <title>StreamFix | Discover Movies</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">STREAM<span>FIX</span></div>
+
+        <p class="menu-heading">DISCOVER</p>
+
+        <nav class="sidebar-nav" aria-label="Discover navigation">
+
+            <a href="#browse" class="nav-link active" data-view="browse">
+                <span aria-hidden="true">⌂</span>
+                Home
+            </a>
+
+            <a href="#trending" class="nav-link" data-view="trending">
+                <span aria-hidden="true">🔥</span>
+                Trending
+            </a>
+
+            <a href="#indian-cinema" class="nav-link" data-view="indian">
+                <span aria-hidden="true">🇮🇳</span>
+                Indian Cinema
+            </a>
+
+        </nav>
+
+        <p class="menu-heading library-heading">YOUR LIBRARY</p>
+
+        <nav class="sidebar-nav" aria-label="Library navigation">
+
+            <a href="#watchlist" class="nav-link" data-view="watchlist">
+                <span aria-hidden="true">＋</span>
+                Watchlist
+            </a>
+
+            <a href="#favorites" class="nav-link" data-view="favorites">
+                <span aria-hidden="true">♡</span>
+                Favourites
+            </a>
+
+            <a href="#recent" class="nav-link" data-view="recent">
+                <span aria-hidden="true">◷</span>
+                Recently Viewed
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="#settings" class="nav-link" data-view="settings">
+                <span aria-hidden="true">⚙</span>
+                Settings
+            </a>
+
+            <p class="sidebar-footer">StreamFix © 2026</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-controls="sidebar"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="topbar-title">Discover Movies</div>
+
+            <div class="topbar-search">
+
+                <span aria-hidden="true">⌕</span>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search movies..."
+                    autocomplete="off"
+                    aria-label="Search movies">
+
+                <button id="searchButton" type="button">
+                    Search
+                </button>
+
+            </div>
+
+            <div class="profile-area">
+                <div class="profile-avatar" aria-hidden="true">S</div>
+                <span>My Profile</span>
+            </div>
+
+        </header>
+
+
+        <!-- BROWSE PAGE -->
+        <section id="browse" class="page-section">
+
+            <!-- RECOMMENDATION HERO -->
+            <section class="hero recommendation-hero">
+
+                <div class="hero-content">
+
+                    <span class="hero-label">
+                        YOUR PERSONAL MOVIE DISCOVERY
+                    </span>
+
+                    <h1>
+                        Find Your Next
+                        <span>Favourite Movie.</span>
+                    </h1>
+
+                    <p>
+                        Tell us a movie you love. StreamFix will discover
+                        similar movies worth watching.
+                    </p>
+
+                    <div class="recommend-search">
+
+                        <input
+                            type="text"
+                            id="movieInput"
+                            placeholder="Enter a movie name, e.g. Kantara"
+                            autocomplete="off"
+                            aria-label="Enter a movie for recommendations">
+
+                        <button
+                            type="button"
+                            id="recommendButton"
+                            onclick="getRecommendations()">
+                            Find Similar Movies
+                        </button>
+
+                    </div>
+
+                    <div class="hero-note">
+                        Discover movies across Indian and world cinema.
+                    </div>
+
+                    <div class="hero-buttons">
+
+                        <button
+                            class="primary-button"
+                            id="exploreButton"
+                            type="button">
+                            Explore Movies
+                        </button>
+
+                        <button
+                            class="secondary-button"
+                            id="trendingButton"
+                            type="button">
+                            View Trending
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECOMMENDATION RESULTS -->
+            <section
+                class="movie-section"
+                id="recommendation-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Recommended For You</h2>
+                        <p>Movies similar to the ones you love</p>
+                    </div>
+
+                </div>
+
+                <div
+                    id="results"
+                    class="movie-grid"
+                    aria-live="polite"
+                    aria-busy="false">
+
+                    <p class="empty-message">
+                        Enter a movie name above to discover similar movies.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRENDING MOVIES -->
+            <section class="movie-section" id="trending">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Trending Now</h2>
+                        <p>Movies everyone is talking about</p>
+                    </div>
+
+                    <button
+                        class="view-all-button"
+                        data-view="trending"
+                        type="button">
+                        View All →
+                    </button>
+
+                </div>
+
+                <div
+                    id="trendingMovies"
+                    class="movie-grid"
+                    aria-live="polite"
+                    aria-busy="true">
+
+                    <p class="empty-message">
+                        Loading trending movies...
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- INDIAN CINEMA -->
+            <section class="movie-section" id="indian-cinema">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Indian Cinema 🇮🇳</h2>
+                        <p>Discover movies from across India</p>
+                    </div>
+
+                </div>
+
+                <div class="language-filters">
+
+                    <button
+                        class="language-button active"
+                        data-language="all"
+                        type="button">
+                        All
+                    </button>
+
+                    <button
+                        class="language-button"
+                        data-language="hi"
+                        type="button">
+                        Hindi
+                    </button>
+
+                    <button
+                        class="language-button"
+                        data-language="kn"
+                        type="button">
+                        Kannada
+                    </button>
+
+                    <button
+                        class="language-button"
+                        data-language="ta"
+                        type="button">
+                        Tamil
+                    </button>
+
+                    <button
+                        class="language-button"
+                        data-language="te"
+                        type="button">
+                        Telugu
+                    </button>
+
+                    <button
+                        class="language-button"
+                        data-language="ml"
+                        type="button">
+                        Malayalam
+                    </button>
+
+                    <button
+                        class="language-button"
+                        data-language="bn"
+                        type="button">
+                        Bengali
+                    </button>
+
+                    <button
+                        class="language-button"
+                        data-language="mr"
+                        type="button">
+                        Marathi
+                    </button>
+
+                    <button
+                        class="language-button"
+                        data-language="pa"
+                        type="button">
+                        Punjabi
+                    </button>
+
+                </div>
+
+                <div
+                    id="indianMovies"
+                    class="movie-grid"
+                    aria-live="polite"
+                    aria-busy="true">
+
+                    <p class="empty-message">
+                        Indian movies will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- SEARCH PAGE -->
+        <section id="search-page" class="page-section hidden">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Search Results</h2>
+                    <p>Find your next movie</p>
+                </div>
+
+            </div>
+
+            <div
+                id="searchResults"
+                class="movie-grid"
+                aria-live="polite">
+
+                <p class="empty-message">
+                    Search for a movie to see results.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- WATCHLIST PAGE -->
+        <section id="watchlist" class="page-section hidden">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>My Watchlist</h2>
+                    <p>Movies you want to watch later</p>
+                </div>
+
+            </div>
+
+            <div id="watchlistMovies" class="movie-grid">
+
+                <div class="empty-message">
+                    <h3>Your watchlist is empty 🎬</h3>
+                    <p>
+                        Save movies using the Watchlist button
+                        and they will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAVOURITES PAGE -->
+        <section id="favorites" class="page-section hidden">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>My Favourites</h2>
+                    <p>Your favourite movies in one place</p>
+                </div>
+
+            </div>
+
+            <div id="favoriteMovies" class="movie-grid">
+
+                <div class="empty-message">
+                    <h3>No favourites yet ❤️</h3>
+                    <p>
+                        Add movies to your favourites
+                        to keep them close.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENTLY VIEWED PAGE -->
+        <section id="recent" class="page-section hidden">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Recently Viewed</h2>
+                    <p>Movies you explored recently</p>
+                </div>
+
+            </div>
+
+            <div id="recentMovies" class="movie-grid">
+
+                <div class="empty-message">
+                    <h3>Nothing here yet 👀</h3>
+                    <p>
+                        Movies you explore will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS PAGE -->
+        <section id="settings" class="page-section hidden">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Settings</h2>
+                    <p>Manage your StreamFix preferences</p>
+                </div>
+
+            </div>
+
+            <div class="settings-content">
+
+                <p>StreamFix Movie Discovery Platform</p>
+                <p>Theme: Midnight Premium</p>
+                <p>Version: 1.0</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MOVIE DETAILS MODAL -->
+        <div
+            id="movieModal"
+            class="movie-modal hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Movie details">
+
+            <div class="modal-content">
+
+                <button
+                    id="closeModal"
+                    class="close-modal"
+                    type="button"
+                    aria-label="Close movie details">
+                    ✕
+                </button>
+
+                <div id="movieDetails" aria-live="polite">
+                    <p>Loading movie details...</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

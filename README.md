@@ -68,3 +68,13 @@ Developed as a personal project to practise Python, Flask, frontend development,
 
 - **Live Website:** https://streamfix-zpsp.onrender.com
 - **GitHub:** https://github.com/Pavan132312/StreamFix
+- ## 📸 Screenshots
+
+### Homepage
+![StreamFix Homepage](homepage.png.png)
+
+### Movie Search
+![Movie Search](search.png.png)
+
+### Movie Recommendations
+![Movie Recommendations](recommendations.png.png)

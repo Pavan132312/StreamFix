@@ -1,3 +1,11 @@
+# StreamFix – Movie Recommendation System
+
+🚀 **Live Website:** https://streamfix-zpsp.onrender.com
+
+💻 **GitHub Repository:** https://github.com/Pavan132312/StreamFix
+
+
+
 # 🎬 StreamFix – Movie Discovery & Recommendation System
 
 StreamFix is a movie discovery and recommendation web application built with Python, Flask, JavaScript, HTML, and CSS.
